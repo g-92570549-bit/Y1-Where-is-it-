@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preposition Adventure Game</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #fbcfe8 0%, #e0f2fe 50%, #ccfbf1 100%);
+        }
+        /* Pixar 3D Style Shadows and Soft Depths */
+        .pixar-card {
+            box-shadow: 0 20px 0px rgba(0, 0, 0, 0.05), 
+                        inset 0 -8px 0px rgba(0, 0, 0, 0.1), 
+                        inset 0 8px 0px rgba(255, 255, 255, 0.6);
+        }
+        .btn-3d-green {
+            background-color: #34d399;
+            box-shadow: 0 8px 0px #059669, inset 0 -4px 0px rgba(0, 0, 0, 0.15), inset 0 4px 0px rgba(255, 255, 255, 0.4);
+            transition: all 0.1s ease;
+        }
+        .btn-3d-green:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0px #059669, inset 0 -2px 0px rgba(0, 0, 0, 0.15);
+        }
+        .btn-3d-yellow {
+            background-color: #fef08a;
+            color: #713f12;
+            box-shadow: 0 8px 0px #eab308, inset 0 -4px 0px rgba(0, 0, 0, 0.15), inset 0 4px 0px rgba(255, 255, 255, 0.6);
+            transition: all 0.1s ease;
+        }
+        .btn-3d-yellow:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0px #eab308, inset 0 -2px 0px rgba(0, 0, 0, 0.15);
+        }
+        .btn-3d-pink {
+            background-color: #f472b6;
+            box-shadow: 0 8px 0px #db2777, inset 0 -4px 0px rgba(0, 0, 0, 0.15), inset 0 4px 0px rgba(255, 255, 255, 0.4);
+            transition: all 0.1s ease;
+        }
+        .btn-3d-pink:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0px #db2777, inset 0 -2px 0px rgba(0, 0, 0, 0.15);
+        }
+        .btn-3d-blue {
+            background-color: #60a5fa;
+            box-shadow: 0 8px 0px #2563eb, inset 0 -4px 0px rgba(0, 0, 0, 0.15), inset 0 4px 0px rgba(255, 255, 255, 0.4);
+            transition: all 0.1s ease;
+        }
+        .btn-3d-blue:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0px #2563eb, inset 0 -2px 0px rgba(0, 0, 0, 0.15);
+        }
+        .bubble-pop {
+            animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .floating {
+            animation: floating-anim 3s ease-in-out infinite;
+        }
+        @keyframes floating-anim {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 overflow-x-hidden select-none">
+
+    <div class="w-full max-w-2xl bg-white rounded-3xl p-6 md:p-8 border-4 border-white pixar-card relative overflow-hidden">
+        
+        <div id="start-screen" class="flex flex-col items-center text-center space-y-6">
+            <div class="floating bg-pink-100 text-pink-500 text-xs md:text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider border-2 border-pink-200">
+                <i class="fa-solid fa-star mr-1"></i> Fun English Learning
+            </div>
+            
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-700 leading-tight drop-shadow-sm">
+                Easy Prepositions!<br>
+                <span class="text-emerald-400">In</span>, 
+                <span class="text-pink-400">On</span>, 
+                <span class="text-amber-400">Under</span>
+            </h1>
+
+            <p class="text-slate-500 text-base md:text-lg max-w-md">
+                Look at the pictures carefully and choose the correct matching words. Let's practice together!
+            </p>
+
+            <div class="w-full border-4 border-dashed border-slate-200 rounded-2xl p-2 bg-slate-50 relative group">
+                <div class="absolute -top-3 left-4 bg-slate-700 text-white text-xs font-semibold px-2.5 py-0.5 rounded-md">
+                    Study Chart Reference
+                </div>
+                <div class="grid grid-cols-3 gap-2 pt-4 pb-2 text-center text-xs md:text-sm font-bold text-slate-600">
+                    <div class="bg-emerald-50 p-2 rounded-xl border border-emerald-100 flex flex-col items-center justify-between min-h-[140px]">
+                        <span class="text-emerald-500 text-lg md:text-xl font-bold uppercase">In</span>
+                        <div class="relative my-2 w-16 h-16 flex items-center justify-center bg-white rounded-full border border-emerald-200 shadow-inner">
+                            <span class="text-3xl">📥</span>
+                            <span class="absolute text-xl top-3">💍</span>
+                        </div>
+                        <span class="text-slate-500 text-[11px] leading-tight">The ring is in the bowl.</span>
+                    </div>
+                    <div class="bg-pink-50 p-2 rounded-xl border border-pink-100 flex flex-col items-center justify-between min-h-[140px]">
+                        <span class="text-pink-500 text-lg md:text-xl font-bold uppercase">On</span>
+                        <div class="relative my-2 w-16 h-16 flex items-center justify-center bg-white rounded-full border border-pink-200 shadow-inner">
+                            <span class="text-3xl">🪑</span>
+                            <span class="absolute text-xl -top-1">☕</span>
+                        </div>
+                        <span class="text-slate-500 text-[11px] leading-tight">The mug is on the chair.</span>
+                    </div>
+                    <div class="bg-amber-50 p-2 rounded-xl border border-amber-100 flex flex-col items-center justify-between min-h-[140px]">
+                        <span class="text-amber-500 text-lg md:text-xl font-bold uppercase">Under</span>
+                        <div class="relative my-2 w-16 h-16 flex items-center justify-center bg-white rounded-full border border-amber-200 shadow-inner">
+                            <span class="text-3xl">🎄</span>
+                            <span class="absolute text-xl -bottom-1">🎁</span>
+                        </div>
+                        <span class="text-slate-500 text-[11px] leading-tight">The gift is under the tree.</span>
+                    </div>
+                </div>
+            </div>
+
+            <button id="btn-start" class="btn-3d-green text-white font-bold text-xl md:text-2xl px-10 py-4 rounded-2xl w-full sm:w-auto cursor-pointer flex items-center justify-center gap-3">
+                Play Game <i class="fa-solid fa-play animate-pulse"></i>
+            </button>
+        </div>
+
+        <div id="game-screen" class="hidden flex flex-col space-y-6 bubble-pop">
+            <div class="flex items-center justify-between bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-amber-400 rounded-xl flex items-center justify-center text-white text-lg shadow-sm">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider leading-none">Score</p>
+                        <p id="score-display" class="text-lg font-bold text-slate-700 leading-tight">0</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200" id="lives-container">
+                    <i class="fa-solid fa-heart text-rose-500 text-xl md:text-2xl drop-shadow-sm transition-transform duration-300"></i>
+                    <i class="fa-solid fa-heart text-rose-500 text-xl md:text-2xl drop-shadow-sm transition-transform duration-300"></i>
+                    <i class="fa-solid fa-heart text-rose-500 text-xl md:text-2xl drop-shadow-sm transition-transform duration-300"></i>
+                </div>
+            </div>
+
+            <div class="w-full bg-slate-100 h-4 rounded-full p-0.5 overflow-hidden border border-slate-200 shadow-inner">
+                <div id="progress-bar" class="bg-gradient-to-r from-emerald-400 to-teal-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <div class="bg-gradient-to-b from-slate-50 to-white rounded-3xl p-6 border-2 border-slate-100 flex flex-col items-center text-center space-y-6 min-h-[260px] justify-center relative shadow-sm">
+                <div id="question-graphic" class="w-32 h-32 bg-sky-50 rounded-2xl border-2 border-sky-100 flex items-center justify-center text-6xl shadow-inner relative">
+                    </div>
+
+                <h2 id="question-text" class="text-xl md:text-2xl font-bold text-slate-700 max-w-md px-2">
+                    </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2" id="options-container">
+                <button data-answer="in" class="btn-3d-green text-white font-bold text-lg md:text-xl py-4 rounded-2xl cursor-pointer uppercase tracking-wide">
+                    In 📥
+                </button>
+                <button data-answer="on" class="btn-3d-pink text-white font-bold text-lg md:text-xl py-4 rounded-2xl cursor-pointer uppercase tracking-wide">
+                    On 🪑
+                </button>
+                <button data-answer="under" class="btn-3d-yellow text-white font-bold text-lg md:text-xl py-4 rounded-2xl cursor-pointer uppercase tracking-wide">
+                    Under 🎄
+                </button>
+            </div>
+        </div>
+
+        <div id="end-screen" class="hidden flex flex-col items-center text-center space-y-6 bubble-pop">
+            <div id="end-icon" class="w-24 h-24 bg-amber-100 rounded-full flex items-center justify-center text-5xl shadow-inner border-2 border-amber-200">
+                🎉
+            </div>
+
+            <h1 id="end-heading" class="text-3xl md:text-4xl font-bold text-slate-700">
+                Fantastic Job!
+            </h1>
+
+            <p id="end-feedback" class="text-slate-500 text-base md:text-lg max-w-sm">
+                You successfully finished the preposition practice round. Excellent vocabulary control!
+            </p>
+
+            <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4 w-full max-w-xs flex justify-around items-center pixar-card">
+                <div>
+                    <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Total Score</p>
+                    <p id="final-score" class="text-3xl font-bold text-emerald-500">0</p>
+                </div>
+                <div class="h-8 w-px bg-slate-200"></div>
+                <div>
+                    <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Accuracy</p>
+                    <p id="final-accuracy" class="text-3xl font-bold text-blue-500">100%</p>
+                </div>
+            </div>
+
+            <button id="btn-restart" class="btn-3d-blue text-white font-bold text-lg md:text-xl px-8 py-3.5 rounded-2xl w-full sm:w-auto cursor-pointer flex items-center justify-center gap-2 shadow-md">
+                <i class="fa-solid fa-arrow-rotate-left"></i> Try Again
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Web Audio Context Synthesizer Engine for standalone audio cues without files
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playTone(freq, type, duration) {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch(e) { console.log("Audio not supported yet."); }
+        }
+
+        function playCorrectSound() {
+            playTone(523.25, 'sine', 0.1); // C5
+            setTimeout(() => playTone(659.25, 'sine', 0.15), 80); // E5
+        }
+
+        function playWrongSound() {
+            playTone(293.66, 'triangle', 0.15); // D4
+            setTimeout(() => playTone(220.00, 'triangle', 0.25), 100); // A3
+        }
+
+        // Complete Educational Question Bank Dataset
+        const questionsList = [
+            {
+                graphic: `<span class="text-6xl">📥</span><span class="absolute text-3xl top-8">💍</span>`,
+                sentence: "The shiny ring is ________ the clear bowl.",
+                answer: "in"
+            },
+            {
+                graphic: `<span class="text-6xl">🪑</span><span class="absolute text-4xl -top-2">☕</span>`,
+                // BUG FIXED HERE: "table" changed to "chair"
+                sentence: "The hot mug is ________ the strong chair.",
+                answer: "on"
+            },
+            {
+                graphic: `<span class="text-6xl">🎄</span><span class="absolute text-3xl bottom-1">🎁</span>`,
+                sentence: "The big present is ________ the green tree.",
+                answer: "under"
+            },
+            {
+                graphic: `<span class="text-6xl">📦</span><span class="absolute text-4xl -top-5">🐈</span>`,
+                sentence: "The cute cat is sitting ________ the large box.",
+                answer: "on"
+            },
+            {
+                graphic: `<span class="text-6xl">📦</span><span class="absolute text-3xl top-8">🧸</span>`,
+                sentence: "The soft teddy bear is ________ the toy box.",
+                answer: "in"
+            },
+            {
+                graphic: `<span class="text-6xl">🪑</span><span class="absolute text-3xl bottom-0">🐕</span>`,
+                sentence: "The sleepy puppy is resting ________ the chair.",
+                answer: "under"
+            },
+            {
+                graphic: `<span class="text-6xl">📚</span><span class="absolute text-3xl -top-3">✏️</span>`,
+                sentence: "The sharp pencil is lying ________ the thick book.",
+                answer: "on"
+            },
+            {
+                graphic: `<span class="text-6xl">🌂</span><span class="absolute text-3xl top-8">🕷️</span>`,
+                sentence: "The tiny spider is hiding ________ the umbrella.",
+                answer: "in"
+            }
+        ];
+
+        // Runtime Global Application State Management Variables
+        let currentIdx = 0;
+        let runningScore = 0;
+        let remainingLives = 3;
+        let totalAttemptsCount = 0;
+        let correctAttemptsCount = 0;
+
+        // UI DOM Element Node Mappings
+        const screenStart = document.getElementById('start-screen');
+        const screenGame = document.getElementById('game-screen');
+        const screenEnd = document.getElementById('end-screen');
+        
+        const btnStart = document.getElementById('btn-start');
+        const btnRestart = document.getElementById('btn-restart');
+        
+        const elementGraphic = document.getElementById('question-graphic');
+        const elementSentence = document.getElementById('question-text');
+        const containerOptions = document.getElementById('options-container');
+        
+        const elementScore = document.getElementById('score-display');
+        const elementProgressBar = document.getElementById('progress-bar');
+        const containerLives = document.getElementById('lives-container');
+        
+        const txtFinalScore = document.getElementById('final-score');
+        const txtFinalAccuracy = document.getElementById('final-accuracy');
+        const txtEndHeading = document.getElementById('end-heading');
+        const txtEndFeedback = document.getElementById('end-feedback');
+        const iconEndBadge = document.getElementById('end-icon');
+
+        // Main State Entry Point Initializer Function
+        function launchPrepositionGame() {
+            currentIdx = 0;
+            runningScore = 0;
+            remainingLives = 3;
+            totalAttemptsCount = 0;
+            correctAttemptsCount = 0;
+            
+            elementScore.textContent = runningScore;
+            updateLivesUIIndicatorBar();
+            loadTargetQuestionTemplate();
+            
+            screenStart.classList.add('hidden');
+            screenEnd.classList.add('hidden');
+            screenGame.classList.remove('hidden');
+        }
+
+        // Active Viewport Template Render Population Router
+        function loadTargetQuestionTemplate() {
+            if (currentIdx >= questionsList.length || remainingLives <= 0) {
+                concludeActiveGameSession();
+                return;
+            }
+
+            // Calculate progress percentage value safely
+            const completedRatio = (currentIdx / questionsList.length) * 100;
+            elementProgressBar.style.width = `${completedRatio}%`;
+
+            const activePayload = questionsList[currentIdx];
+            elementGraphic.innerHTML = activePayload.graphic;
+            elementSentence.textContent = activePayload.sentence;
+        }
+
+        // Evaluate Selected User Choice Submission Logic Action
+        function evaluateUserChoiceSelection(event) {
+            const triggeredBtn = event.target.closest('button');
+            if (!triggeredBtn || !containerOptions.contains(triggeredBtn)) return;
+
+            const selectedOptionText = triggeredBtn.getAttribute('data-answer');
+            const properTargetKey = questionsList[currentIdx].answer;
+            totalAttemptsCount++;
+
+            if (selectedOptionText === properTargetKey) {
+                // Handle Correct Evaluation Path Route Execution
+                runningScore += 10;
+                correctAttemptsCount++;
+                elementScore.textContent = runningScore;
+                playCorrectSound();
+                
+                // Trigger dynamic small visual burst celebration particle feedback
+                confetti({
+                    particleCount: 20,
+                    spread: 40,
+                    origin: { y: 0.6 }
+                });
+            } else {
+                // Handle Faulty Evaluation Path Route Execution
+                remainingLives--;
+                playWrongSound();
+                updateLivesUIIndicatorBar();
+                
+                // Highlight screen border red flash animation quickly
+                document.body.classList.add('bg-rose-200');
+                setTimeout(() => document.body.classList.remove('bg-rose-200'), 180);
+            }
+
+            // Move forwards step index sequence increments
+            currentIdx++;
+            
+            // Timeout delay context allows audio tracks to resolve cleanly without overlapping updates
+            setTimeout(() => {
+                loadTargetQuestionTemplate();
+            }, 400);
+        }
+
+        // Live Graphic Indicators State Synchronizer
+        function updateLivesUIIndicatorBar() {
+            containerLives.innerHTML = '';
+            for (let i = 0; i < 3; i++) {
+                const heartNode = document.createElement('i');
+                if (i < remainingLives) {
+                    heartNode.className = "fa-solid fa-heart text-rose-500 text-xl md:text-2xl drop-shadow-sm";
+                } else {
+                    heartNode.className = "fa-solid fa-heart text-slate-200 text-xl md:text-2xl";
+                }
+                containerLives.appendChild(heartNode);
+            }
+        }
+
+        // Complete Terminal Metrics Session Calculation Aggregations
+        function concludeActiveGameSession() {
+            screenGame.classList.add('hidden');
+            screenEnd.classList.remove('hidden');
+
+            txtFinalScore.textContent = runningScore;
+            
+            const rawAccuracyCalcValue = totalAttemptsCount > 0 
+                ? Math.round((correctAttemptsCount / totalAttemptsCount) * 100) 
+                : 0;
+            txtFinalAccuracy.textContent = `${rawAccuracyCalcValue}%`;
+
+            // Evaluate conditional structural copy adaptations depending on remaining thresholds reached
+            if (remainingLives > 0 && rawAccuracyCalcValue >= 70) {
+                txtEndHeading.textContent = "Superb Job! 🌟";
+                txtEndFeedback.textContent = "You understand your prepositions perfectly! You know exactly where everything belongs.";
+                iconEndBadge.textContent = "🏆";
+                
+                // Play large standard full celebration confetti cascade payload array
+                let duration = 3 * 1000;
+                let end = Date.now() + duration;
+
+                (function frame() {
+                    confetti({
+                        particleCount: 3,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 }
+                    });
+                    confetti({
+                        particleCount: 3,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 }
+                    });
+
+                    if (Date.now() < end) {
+                        requestAnimationFrame(frame);
+                    }
+                }());
+            } else {
+                txtEndHeading.textContent = "Keep Practising! 📚";
+                txtEndFeedback.textContent = "Good try! Look closely at the chart again and give it another go to get a perfect score.";
+                iconEndBadge.textContent = "👍";
+            }
+        }
+
+        // Event Listeners Wire-up Attachments Declarations
+        btnStart.addEventListener('click', () => {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            launchPrepositionGame();
+        });
+        
+        btnRestart.addEventListener('click', launchPrepositionGame);
+        containerOptions.addEventListener('click', evaluateUserChoiceSelection);
+    </script>
+</body>
+</html>
